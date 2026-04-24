@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Dashboard – STACKLY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  >
+  <nav class="navbar">
+    <a class="nav-logo" href="index.html">STACKLY</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a class="nav-btn" href="index.html">← Home</a>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  
+  <div id="login-page">
+    <div class="login-glow"></div>
+    <div class="login-box">
+
+      <div class="login-logo">STACKLY</div>
+      <p class="login-welcome">Welcome back! Please login to your account.</p>
+
+      
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('employee', this)">student Portal</button>
+        <button class="tab-btn" onclick="switchTab('admin', this)">Admin Dashboard</button>
+      </div>
+
+      
+      <div class="error-msg" id="error-msg"></div>
+
+      
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="you@mail.com" autocomplete="email"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password"/>
+      </div>
+
+      <div class="form-row-login">
+        <label class="remember">
+          <input type="checkbox"/> Remember me
+        </label>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+      </div>
+
+      <button class="btn-login" onclick="handleLogin()">Login to Account</button>
+
+      <p class="login-footer-text">Don't have an account? <a href="#">Create an Account</a></p>
+      <div class="back-home-link"><a href="index.html">← Back to Home</a></div>
+    </div>
+  </div>
+
+  
+  <div id="dashboard-page">
+    <div class="dash-layout">
+
+      
+      <aside class="dash-sidebar">
+        <a class="nav-logo" href="#">STACKLY</a>
+        <div class="dash-profile">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" alt="Profile"/>
+          <div>
+            <div class="profile-name" id="dash-name">gowtham</div>
+            <div class="profile-role" id="dash-role">Employee</div>
+          </div>
+        </div>
+        <ul class="dash-nav">
+          <li><a href="#" class="active"><span class="d-icon">📊</span> Dashboard</a></li>
+          <li><a href="#"><span class="d-icon">📁</span> Projects</a></li>
+          <li><a href="#"><span class="d-icon">📈</span> Analytics</a></li>
+          <li><a href="#"><span class="d-icon">👥</span> Team</a></li>
+          <li><a href="#"><span class="d-icon">⚙️</span> Settings</a></li>
+        </ul>
+        <div class="dash-logout-wrap">
+          <button class="logout-btn" onclick="handleLogout()"><span>🚪</span> Logout</button>
+        </div>
+      </aside>
+
+      
+      <main class="dash-main">
+        <div class="dash-header">
+          <div>
+            <div class="dash-title">Overview Dashboard</div>
+            <div class="dash-subtitle">Welcome back, <span id="greeting-name">gowtham</span>! Here's what's happening.</div>
+          </div>
+          <div class="dash-date" id="dash-date"></div>
+        </div>
+
+        
+        <div class="dash-stat-cards">
+          <div class="dash-stat">
+            <div class="dash-stat-label">Total Projects</div>
+            <div class="dash-stat-num">24</div>
+            <div class="dash-stat-change up">↑ 12% from last month</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Active Tasks</div>
+            <div class="dash-stat-num">145</div>
+            <div class="dash-stat-change up">↑ 5% from last month</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Team Members</div>
+            <div class="dash-stat-num">48</div>
+            <div class="dash-stat-change new">✦ 2 new this week</div>
+          </div>
+        </div>
+
+        
+        <div class="dash-panels">
+
+          
+          <div class="dash-panel">
+            <div class="panel-head">
+              <h3>Recent Activity</h3>
+              <a href="#">View All</a>
+            </div>
+            <ul class="activity-list">
+              <li class="act-item">
+                <div class="act-title">Code merge to main branch</div>
+                <div class="act-meta">CyberSec App – 10 mins ago by Sarah Jenkins</div>
+              </li>
+              <li class="act-item">
+                <div class="act-title">AWS Infrastructure scaled up</div>
+                <div class="act-meta">Cloud Team – 2 hours ago</div>
+              </li>
+              <li class="act-item">
+                <div class="act-title">Frontend deployment successful</div>
+                <div class="act-meta">FinTech Global – 5 hours ago</div>
+              </li>
+              <li class="act-item">
+                <div class="act-title">New member joined project</div>
+                <div class="act-meta">Michael Fox joined iOS Dev Team – 1 day ago</div>
+              </li>
+            </ul>
+          </div>
+
+          
+          <div class="dash-panel">
+            <div class="panel-head"><h3>My Tasks</h3></div>
+            <ul class="tasks-list">
+              <li class="task-item">
+                <div><div class="task-name">Update SSL Certificates</div><div class="task-due">Due Tomorrow</div></div>
+                <span class="badge pending">Pending</span>
+              </li>
+              <li class="task-item">
+                <div><div class="task-name">Client Demo Setup</div><div class="task-due">Due Today</div></div>
+                <span class="badge done">Done</span>
+              </li>
+              <li class="task-item">
+                <div><div class="task-name">Database Migration</div><div class="task-due">Due Friday</div></div>
+                <span class="badge pending">Pending</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
